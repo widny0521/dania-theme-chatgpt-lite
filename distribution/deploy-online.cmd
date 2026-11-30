@@ -15,5 +15,4 @@ if errorlevel 1 (
   exit /b 1
 )
 :deploy
-call "%~dp0deploy-local.cmd" %*
-exit /b %ERRORLEVEL%
+"%~dp0deploy-local.cmd" %*
