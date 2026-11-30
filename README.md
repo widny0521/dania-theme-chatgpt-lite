@@ -29,7 +29,7 @@
 - 插件面板支持选择本地图片和音轨，导入的媒体仅在当前面板会话内有效。面板与主界面隔离，桌面版没有公开的插件接口可替换聊天壁纸、修改布局或在客户端启动时自动播放 CG。[插件界面文档](https://developers.openai.com/plugins/build/chatgpt-ui) · [侧栏扩展](https://developers.openai.com/plugins/build/extensions#sidebar-apps)
 - 原生桌宠通过客户端的宠物设置启用，悬浮显示和活动状态由客户端处理。[桌面宠物文档](https://learn.chatgpt.com/docs/pets)
 
-安装器使用官方本地插件命令。更新时解压新版并再次运行 `deploy.cmd`。卸载可在客户端插件页面完成，也可运行 `codex plugin remove dania-theme-chatgpt-lite@dania-theme-chatgpt-lite`，随后用 `codex plugin marketplace remove dania-theme-chatgpt-lite` 取消注册市场。[本地插件市场文档](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
+安装器使用官方本地插件命令。**更新或重装前请从系统托盘完全退出 ChatGPT**，接着解压新版并运行 `deploy.cmd`。正在运行的插件可能占用缓存中的文件。卸载可在客户端插件页面完成，也可运行 `codex plugin remove dania-theme-chatgpt-lite@dania-theme-chatgpt-lite`，随后用 `codex plugin marketplace remove dania-theme-chatgpt-lite` 取消注册市场。[本地插件市场文档](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
 
 ## 开发和测试
 

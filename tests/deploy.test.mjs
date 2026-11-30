@@ -47,6 +47,12 @@ test('uses the same marketplace for registration and plugin install', () => {
   ]);
 });
 
+test('explains how to retry when ChatGPT still holds the plugin cache open', () => {
+  assert.throws(() => installPlugin('codex.exe', 'C:/marketplace', (_, args) => {
+    if (args[1] === 'add') throw new Error('cache backup failed');
+  }), /quit ChatGPT.*deploy\.cmd/i);
+});
+
 test('the portable release launches its bundled Node from the plugin cache', (t) => {
   const base = mkdtempSync(path.join(tmpdir(), 'dania portable '));
   t.after(() => rmSync(base, { recursive: true, force: true }));

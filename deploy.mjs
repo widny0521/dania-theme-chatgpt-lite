@@ -81,7 +81,11 @@ function run(command, args) {
 
 export function installPlugin(codex, marketplace, invoke = run) {
   invoke(codex, ['plugin', 'marketplace', 'add', marketplace]);
-  invoke(codex, ['plugin', 'add', `${project}@${project}`]);
+  try {
+    invoke(codex, ['plugin', 'add', `${project}@${project}`]);
+  } catch (error) {
+    throw new Error(`${error.message}. If the plugin is in use, fully quit ChatGPT from the system tray and retry deploy.cmd.`, { cause: error });
+  }
 }
 
 function windowsPowerShell() {
