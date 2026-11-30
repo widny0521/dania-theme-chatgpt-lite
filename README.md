@@ -4,7 +4,7 @@
 
 ## 一键部署
 
-需要新版 Windows ChatGPT 桌面客户端。GitHub Release 的 Windows x64 ZIP 内置 Node.js，可以直接双击部署。使用 GitHub 源码 ZIP 或 Git 克隆时，需要系统已有 [Node.js 20 或更高版本](https://nodejs.org/)。先打开一次 ChatGPT，以便初始化本地配置。企业工作区可能限制本地插件。
+需要新版 Windows ChatGPT 桌面客户端。GitHub Release 的 Windows x64 在线 ZIP 可以直接双击部署。系统缺少 Node.js 20+ 时，安装器会从 Node.js 官方站下载固定版本并校验 SHA-256。使用 GitHub 源码 ZIP 或 Git 克隆时，需要系统已有 [Node.js 20 或更高版本](https://nodejs.org/)。先打开一次 ChatGPT，以便初始化本地配置。企业工作区可能限制本地插件。
 
 1. 从 [GitHub Releases](https://github.com/widny0521/dania-theme-chatgpt-lite/releases/latest) 下载 Windows ZIP，解压到任意目录。
 2. 双击 `deploy.cmd`。它会把插件复制到本地应用数据目录，并用随 ChatGPT 安装的 Codex CLI 注册插件市场和安装插件。
@@ -33,7 +33,7 @@
 
 ## 开发和测试
 
-运行 `npm test`。项目使用 Node.js 内置模块，安装包无需执行 `npm install`。Windows x64 发布包内的 `runtime/` 附带 [Node.js v24.22.3 官方二进制文件](https://nodejs.org/dist/v24.22.3/)及其许可证。
+运行 `npm test`。项目使用 Node.js 内置模块，安装包无需执行 `npm install`。Windows x64 在线包使用 `distribution/deploy-online.cmd` 作为外层引导。下载运行时后，安装目录下的 `runtime/` 附带官方二进制文件及其许可证。[Node.js v24.22.3 官方构建](https://nodejs.org/dist/v24.22.3/)
 
 ## 版权
 
