@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dania-theme-chatgpt-lite",
+  "version": "0.1.0",
+  "description": "从 ChatGPT 桌面侧栏打开达妮娅主题面板，预览本地图片并播放本地音频。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "达妮娅主题的chatgpt丐版移植",
+        "shortDescription": "达妮娅主题侧栏、相册与唱片机",
+        "category": "Lifestyle",
+        "brandColor": "#8a5fd6"
+      }
+    }
+  }
+}

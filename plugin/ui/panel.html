@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; form-action 'none'; base-uri 'none'">
+  <title>达妮娅主题</title>
+  <style>
+  <!-- PANEL_STYLE -->
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <header class="top">
+      <span class="mark" aria-hidden="true">✦</span>
+      <h1>达妮娅主题</h1>
+    </header>
+
+    <div class="media-grid">
+      <section class="card gallery" aria-labelledby="gallery-title">
+        <div class="card-heading">
+          <h2 id="gallery-title">相册</h2>
+          <label class="file-picker">
+            <input id="images" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple aria-describedby="gallery-status">
+            <span>选择图片</span>
+          </label>
+        </div>
+
+        <figure class="gallery-view">
+          <div class="cover-art" aria-hidden="true">
+            <span class="halo"></span>
+            <span class="orb"></span>
+            <span class="orbit"></span>
+            <span class="spark spark-large">✦</span>
+            <span class="spark spark-small">✧</span>
+            <span class="spark spark-tiny">✦</span>
+          </div>
+          <img id="gallery-image" alt="" hidden>
+        </figure>
+
+        <div class="gallery-toolbar">
+          <p id="gallery-status" class="status" role="status">可选 5 张本地图片</p>
+          <div id="gallery-nav" class="arrows" hidden>
+            <button id="previous-image" type="button" class="arrow" aria-label="上一张">‹</button>
+            <button id="next-image" type="button" class="arrow" aria-label="下一张">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card player" aria-labelledby="player-title">
+        <div class="card-heading">
+          <h2 id="player-title">唱片机</h2>
+          <label class="file-picker">
+            <input id="tracks" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.opus" multiple aria-describedby="track-status">
+            <span>选择音频</span>
+          </label>
+        </div>
+
+        <div class="turntable">
+          <button id="record" class="record" type="button" aria-label="播放" disabled>
+            <span class="disc" aria-hidden="true"></span>
+            <span id="record-symbol" class="record-label" aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <p id="track-status" class="status" role="status">可选 2 首本地音频</p>
+        <div id="player-controls" class="player-controls" hidden>
+          <label id="track-select-label" class="track-select" hidden>
+            <span>曲目</span>
+            <select id="track-select"></select>
+          </label>
+          <audio id="track-audio" controls preload="metadata" aria-label="本地音频"></audio>
+        </div>
+      </section>
+    </div>
+
+    <footer>非官方同人主题 · 图片和音频仅保存在当前面板会话</footer>
+  </main>
+  <script type="module">/* PANEL_SCRIPT */</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "dania-theme-chatgpt-lite",
+  "interface": {
+    "displayName": "达妮娅主题的chatgpt丐版移植"
+  },
+  "plugins": [
+    {
+      "name": "dania-theme-chatgpt-lite",
+      "source": { "source": "local", "path": "./plugin" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
