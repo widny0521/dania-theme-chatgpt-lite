@@ -1,6 +1,10 @@
 # 达妮娅主题的chatgpt丐版移植
 
-把 [xcw520/dsh-dania-theme](https://github.com/xcw520/dsh-dania-theme) 的浅色和深色配色带到 Windows 版 ChatGPT，并在客户端里加一个同配色的 CG 和音乐面板。
+面向 Windows 版 ChatGPT 桌面客户端的同人移植。公开版包含浅色和深色主题、侧栏本地相册和唱片机，以及 ChatGPT 原生桌宠图集安装器。
+
+## 移植来源
+
+上游项目是 xcw520 为 DeepSeek Harness（DSH）制作的《达妮娅·虚质界面》（dsh-dania）。本项目参考了上游 v1.0.0 的配色和功能设计。[源仓库 xcw520/dsh-dania-theme](https://github.com/xcw520/dsh-dania-theme) · [参考的上游提交 e69ace3](https://github.com/xcw520/dsh-dania-theme/tree/e69ace38ff6fc21d0ca6dec0cd3dcacd502bca30)
 
 ## 一键部署
 
@@ -23,11 +27,17 @@
 
 打开 **设置 → 宠物**，刷新后选择新桌宠。支持原生格式和尺寸说明见 [桌宠安装指南](pets/README.md)。
 
-## 客户端支持范围
+## 公开版缺少的原版功能
 
-- 外观主题调整背景、文字和强调色。ChatGPT 要求用户在客户端内确认主题导入。[桌面外观设置](https://learn.chatgpt.com/docs/reference/settings#appearance)
-- 插件面板支持选择本地图片和音轨，导入的媒体仅在当前面板会话内有效。面板与主界面隔离，桌面版没有公开的插件接口可替换聊天壁纸、修改布局或在客户端启动时自动播放 CG。[插件界面文档](https://developers.openai.com/plugins/build/chatgpt-ui) · [侧栏扩展](https://developers.openai.com/plugins/build/extensions#sidebar-apps)
-- 原生桌宠通过客户端的宠物设置启用，悬浮显示和活动状态由客户端处理。[桌面宠物文档](https://learn.chatgpt.com/docs/pets)
+- **开机 CG 和语音**。原版会在启动时随机播放全屏 CG 动画、角色语音和字幕。公开版的侧栏相册支持手动浏览本地图片。
+- **主界面细节**。原版的 CG 壁纸、达妮娅侧栏头像和思考台词尚未移植。ChatGPT 主题可通过客户端设置导入背景色、文字色和强调色。[桌面外观设置](https://learn.chatgpt.com/docs/reference/settings#appearance) · [插件界面文档](https://developers.openai.com/plugins/build/chatgpt-ui)
+- **达妮娅动态桌宠和悬浮球**。公开版缺少原版 20 套动态表情、点击和工作事件对应的语音、余额与用量气泡，以及独立的系统级置顶悬浮球。桌宠安装器接收现成的 ChatGPT 图集，当前不支持直接导入或转换 DSH 的分立动图。[桌宠导入说明](pets/README.md)
+- **原版曲库和在线找歌**。原版随附的两首角色曲以及哔哩哔哩搜索、试听和下载功能尚未移植。唱片机支持播放本地音频。相册和唱片机选择的文件只在当前面板会话有效。
+- **小游戏和辅助功能**。公开版缺少「拉海洛方块」小游戏、休息提醒、专注模式、授权提示音和一键重启或退出 DSH。
+
+原版 CG、立绘、动态表情、语音和角色曲未随公开包分发。[版权说明](NOTICE.md)
+
+## 更新和卸载
 
 安装器使用官方本地插件命令。**更新或重装前请从系统托盘完全退出 ChatGPT**，接着解压新版并运行 `deploy.cmd`。正在运行的插件可能占用缓存中的文件。卸载可在客户端插件页面完成，也可运行 `codex plugin remove dania-theme-chatgpt-lite@dania-theme-chatgpt-lite`，随后用 `codex plugin marketplace remove dania-theme-chatgpt-lite` 取消注册市场。[本地插件市场文档](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
 
